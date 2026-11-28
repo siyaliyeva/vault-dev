@@ -576,3 +576,22 @@ vault-simple/
 10. *(нед. 14)* Показать на сайте историю своих депозитов и выводов (подсказка: `connection.getSignaturesForAddress` для карточки).
 11. *(нед. 14)* Добавить на сайт панель админа: кнопка `sync_vault`, видна только кошельку админа.
 12. *(нед. 14)* Обновлять данные сразу при изменении vault через `connection.onAccountChange`, а не раз в 20 секунд.
+## Неделя 8. Каркас vault
+
+Программа в devnet: https://explorer.solana.com/address/ACk1xgNYDiqSjeAgF4G8g5fWmkjSXKz993Ps6JwrABn1?cluster=devnet
+Vault (настройки): https://explorer.solana.com/address/6VcXU5uxRueypAyZY6QQpCzhNAf9EE1RP8m28aqXK1wZ?cluster=devnet
+Токен TOKEN_A: https://explorer.solana.com/address/C32QCHVXVCEYQJdUQMHFuVzLVYRCyH4R4w3Fdg33ZaPx?cluster=devnet
+Админ: https://explorer.solana.com/address/3Kw7aTxwNxLnSztJiuHFUsHgUFDqD88vzuFNVuT7wvyD?cluster=devnet
+
+### Схема аккаунтов (все адреса - PDA, ими владеет программа)
+
+| Аккаунт | seeds | Что хранит |
+|---|---|---|
+| VaultState | "vault" + адрес токена | админ, токен, share-токен, сумма внесённого |
+| Хранилище токенов | "vault_tokens" + адрес токена | физически лежащие токены |
+| Share-токен (mint) | "share_mint" + адрес токена | токен-квитанция, выпускает только программа |
+| Карточка пользователя | "user_card" + адрес vault + адрес пользователя | сколько внёс этот пользователь |
+
+Карточку пользователя можно найти без списка всех пользователей: адрес пересчитывается из seeds.
+У PDA нет приватного ключа, поэтому токены может переместить только программа.
+Тесты: yarn test, 36 passing.ss
