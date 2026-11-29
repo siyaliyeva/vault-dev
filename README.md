@@ -594,4 +594,11 @@ Vault (настройки): https://explorer.solana.com/address/6VcXU5uxRueypAyZ
 
 Карточку пользователя можно найти без списка всех пользователей: адрес пересчитывается из seeds.
 У PDA нет приватного ключа, поэтому токены может переместить только программа.
-Тесты: yarn test, 36 passing.ss
+Тесты: yarn test, 36 passing.
+## Неделя 9. Депозит и share-токены
+
+Транзакция депозита и карточка пользователя в Explorer:
+
+Ссылка: https://explorer.solana.com/tx/3iKjacZ7uR4UNxdFTC5sFpUjTUkkfEd39vgCP9EP12MzHYitx3je3TwJdUQWH3XHsrxYNnARE9v4pBdTzwCPGt6f?cluster=devnet
+Карточка: https://explorer.solana.com/address/6L3zcjShRcPzBwBbERc6V2bkUBpdDwcAwABEyFVfvDwN?cluster=devnet
+Депозит переводит токены пользователя в хранилище vault, а программа выпускает ему share-токены. Нулевой депозит и депозит без карточки отклоняются.
