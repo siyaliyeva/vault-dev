@@ -619,3 +619,19 @@ Vault (настройки): https://explorer.solana.com/address/6VcXU5uxRueypAyZ
 Аккаунт позиции: HZQmedwvPwWNjnwVTzKV3XfN4SEZoT6veUj6qyqu5fPT
 Tx: https://explorer.solana.com/tx/RAmi3iodnhLkHnAWiqSN9xAYgsBTJs7WTDDE2eg5GhiigaCwiQdq5E4xHbPutKcsao9kHr6JjFpSuBKpZ8UfXdm?cluster=devnet
 Текущая цена пула: 1 (токен B за токен A). Выбранный диапазон: 0.9 - 1.1, то есть примерно плюс-минус 10 процентов от текущей цены. Узкий диапазон концентрирует ликвидность вокруг цены и приносит больше комиссий с тех же денег, при этом позиция перестаёт зарабатывать, если цена выйдет за границы, и тогда её нужно переставлять. Диапазон 10 процентов компромисс: комиссии заметно выше, чем в широком диапазоне, но позиция не выходит из диапазона при небольших колебаниях цены.
+
+## Devnet CLMM Swap Verification (`simple_vault`)
+
+- **Program ID (`simple_vault`):** `ACk1xgNYDiqSjeAgF4G8g5fWmkjSXKz993Ps6JwrABn1`
+- **Raydium CLMM Program:** `DRayAUengQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH`
+- **Pool ID:** `7FDj9LyP7utHrTAucrgiY9TQK7Lg7TLP8VdDk59Pp91U`
+
+### Execution & Checks
+1. **Vault funding (`vault_tokens` PDA):** Topped up `vaultTokenAccountA` via `mintTo` (`3oNLAVFmFffuzx9TeXaiHgPuo9MACA12VuWZNUJ6JHEkpmcvHVx6QULJvHFaEcuQCKjPdVjmWsMyteamqMaBZqEM`).
+2. **Successful `swap` (`a_to_b = true`):** Executed through `simple_vault` with resolved `tickArray` remaining accounts:
+   - Tx: `https://explorer.solana.com/tx/sDouv2ScSrLKMNcGU3uuTGMYDGRENYBPjZhUGnXCEqbHAXTqXRUKq8xARnD27DE3kiJtLmAhCCLQTPlXkabIPPYj?cluster=devnet`
+3. **Slippage protection check (`min_amount_out = u64::MAX`):** Rejected as expected with custom program error `0x1782` (`DRayAUengQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH` / `ACk1xgNYDiqSjeAgF4G8g5fWmkjSXKz993Ps6JwrABn1`).
+4. **Pool price impact:**
+   - Before swap: `1`
+   - After swap: `0.999990650712406`
+   - Delta: `-0.000009349287593996003`
