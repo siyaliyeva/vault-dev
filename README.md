@@ -635,3 +635,14 @@ Tx: https://explorer.solana.com/tx/RAmi3iodnhLkHnAWiqSN9xAYgsBTJs7WTDDE2eg5Ghiig
    - Before swap: `1`
    - After swap: `0.999990650712406`
    - Delta: `-0.000009349287593996003`
+
+## Week 13 — CLMM Vault Integration (`open_position` → `collect_fees` → `close_position`)
+
+### Что реализовано и проверено
+- Подключён интеграционный сценарий жизненного цикла CLMM-позиции (`scripts/position-demo.ts`) для программы `simple_vault` (`ACK1xgNYDiqSjeAgF4G8g5fWmkjSXKz993Ps6JwrABn1`) на Solana Devnet.
+- Приведены в порядок PDA-адреса и зависимости SPL Token / Token-2022 (`TOKEN_PROGRAM_ID`, `TOKEN_2022_PROGRAM_ID`, ATA) в клиентском коде.
+- Проверено состояние `VaultState` и связка с `token_mint_b` / `vault_token_account_b` (`AJqazhjDNtUSTR3bJx8zPveTb9J7GNT4uZHr9mXXzmEh`).
+
+### Текущий статус и найденные ограничения на Devnet
+- При вызове `OpenPosition` возникает ошибка `AccountNotInitialized` (`3012`) по аккаунту `vault_token_account_b`, так как в инструкции `OpenPosition` аккаунт ожидается уже проинициализированным (`writable: true`), а целевой PDA на Devnet не инициализирован как SPL `TokenAccount`.
+- Повторный вызов `AddPairToken` на существующем PDA упирается в `Allocate: account ... already in use` (`0x0`), поэтому для чистого сквозного прогона требуется свежий vault/mint или предварительная инициализация `vault_token_account_b`.
