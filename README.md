@@ -646,3 +646,26 @@ Tx: https://explorer.solana.com/tx/RAmi3iodnhLkHnAWiqSN9xAYgsBTJs7WTDDE2eg5Ghiig
 ### Текущий статус и найденные ограничения на Devnet
 - При вызове `OpenPosition` возникает ошибка `AccountNotInitialized` (`3012`) по аккаунту `vault_token_account_b`, так как в инструкции `OpenPosition` аккаунт ожидается уже проинициализированным (`writable: true`), а целевой PDA на Devnet не инициализирован как SPL `TokenAccount`.
 - Повторный вызов `AddPairToken` на существующем PDA упирается в `Allocate: account ... already in use` (`0x0`), поэтому для чистого сквозного прогона требуется свежий vault/mint или предварительная инициализация `vault_token_account_b`.
+
+
+## Неделя 14. Веб-интерфейс
+
+Сайт лежит в папке app/ (Vite + TypeScript). Возможности: подключение кошелька (тестовый кошелёк или Phantom в devnet), баланс SOL и TOKEN_A, создание карточки пользователя, внесение токенов, вывод shares, статус транзакции со ссылкой на Explorer.
+
+Как запустить:
+1. cd app
+2. yarn install
+3. yarn dev
+4. открыть http://localhost:5173
+
+Пополнить тестовый кошелёк (в корне проекта): yarn faucet АДРЕС_КОШЕЛЬКА
+
+Адреса в devnet:
+- Программа: https://explorer.solana.com/address/ACk1xgNYDiqSjeAgF4G8g5fWmkjSXKz993Ps6JwrABn1?cluster=devnet
+- Vault: https://explorer.solana.com/address/6VcXU5uxRueypAyZY6QQpCzhNAf9EE1RP8m28aqXK1wZ?cluster=devnet
+
+Проверено через интерфейс в devnet: создание карточки, внесение 10 TOKEN_A, вывод 5 shares.
+Вывод (транзакция в Explorer): https://explorer.solana.com/tx/2kUAn1yNFgzApD4RAQHMvZcyjBksdJtgZhFwTn3F5ZdSnJzQiBHi7UM9iqK1zdW5Mh9gDrNbvHmPDfDdeAkwuRsy?cluster=devnet
+
+Схема аккаунтов описана в разделе недели 8. Swap и позиции Raydium выполняются скриптами администратора (недели 12-13).
+Работа индивидуальная, коммиты сделаны автором репозитория. Ключей и seed-фраз в репозитории нет.
