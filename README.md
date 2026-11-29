@@ -609,3 +609,13 @@ Vault (настройки): https://explorer.solana.com/address/6VcXU5uxRueypAyZ
 
 Ссылка: https://explorer.solana.com/tx/4LeEsY9dfNNpfPQeGtJ37tSbqUgEbCfCBjF1KHZuBLeuSXN4Hwt7z4BkvofkMENnFoC6WEZQUXRH1ZgeFUozHrt5?cluster=devnet
 Какие CPI-вызовы видны в транзакции: программа vault вызывает Token Program дважды. Первый вызов Burn сжигает 5 share-токенов пользователя, подписывает пользователь. Второй вызов Transfer переводит 5 токенов из хранилища vault пользователю, подписывает программа от имени PDA vault (invoke_signed). Администратор не может забрать токены своей подписью, потому что у PDA нет ключа.
+
+## Неделя 11. Токены, CLMM-пул и позиция в Raydium (devnet)
+
+  "tokenA": "H8u6sUCPZ1c5AJEuykDG2WApXZRKPLzz69Ln8U1iEupC",
+  "tokenB": "4AGfBEmJJqG6QsYQFRcQdeWtBjrHvXvkEgQTDww351gM",
+  "poolId": "7pVueQYx6DF31edAGBE2Rgc9dWeagu91X452t7BofXC8",
+Позиция (NFT): 2VzHwYeLRCKe4P1ZxN3BDpbh9KUhcJigosBivB9YNv5w
+Аккаунт позиции: HZQmedwvPwWNjnwVTzKV3XfN4SEZoT6veUj6qyqu5fPT
+Tx: https://explorer.solana.com/tx/RAmi3iodnhLkHnAWiqSN9xAYgsBTJs7WTDDE2eg5GhiigaCwiQdq5E4xHbPutKcsao9kHr6JjFpSuBKpZ8UfXdm?cluster=devnet
+Текущая цена пула: 1 (токен B за токен A). Выбранный диапазон: 0.9 - 1.1, то есть примерно плюс-минус 10 процентов от текущей цены. Узкий диапазон концентрирует ликвидность вокруг цены и приносит больше комиссий с тех же денег, при этом позиция перестаёт зарабатывать, если цена выйдет за границы, и тогда её нужно переставлять. Диапазон 10 процентов компромисс: комиссии заметно выше, чем в широком диапазоне, но позиция не выходит из диапазона при небольших колебаниях цены.
