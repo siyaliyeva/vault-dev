@@ -602,3 +602,10 @@ Vault (настройки): https://explorer.solana.com/address/6VcXU5uxRueypAyZ
 Ссылка: https://explorer.solana.com/tx/3iKjacZ7uR4UNxdFTC5sFpUjTUkkfEd39vgCP9EP12MzHYitx3je3TwJdUQWH3XHsrxYNnARE9v4pBdTzwCPGt6f?cluster=devnet
 Карточка: https://explorer.solana.com/address/6L3zcjShRcPzBwBbERc6V2bkUBpdDwcAwABEyFVfvDwN?cluster=devnet
 Депозит переводит токены пользователя в хранилище vault, а программа выпускает ему share-токены. Нулевой депозит и депозит без карточки отклоняются.
+
+## Неделя 10. CPI и вывод из vault
+
+Транзакция вывода в Explorer:
+
+Ссылка: https://explorer.solana.com/tx/4LeEsY9dfNNpfPQeGtJ37tSbqUgEbCfCBjF1KHZuBLeuSXN4Hwt7z4BkvofkMENnFoC6WEZQUXRH1ZgeFUozHrt5?cluster=devnet
+Какие CPI-вызовы видны в транзакции: программа vault вызывает Token Program дважды. Первый вызов Burn сжигает 5 share-токенов пользователя, подписывает пользователь. Второй вызов Transfer переводит 5 токенов из хранилища vault пользователю, подписывает программа от имени PDA vault (invoke_signed). Администратор не может забрать токены своей подписью, потому что у PDA нет ключа.
